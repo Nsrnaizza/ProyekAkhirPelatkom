@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 29, 2026 at 11:13 PM
+-- Generation Time: Dec 30, 2026 at 11:38 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.23
 
@@ -54,7 +54,11 @@ INSERT INTO `bookings` (`id`, `user_id`, `service_id`, `date`, `time`, `total`, 
 (5, 2, 1, '2027-01-08', '15:00', 60000, 'menunggu', '2026-12-29 01:28:52', '2026-12-29 01:28:52', 'Sari', '+6285868351422', NULL),
 (6, 4, 1, '2026-12-31', '09:00', 60000, 'batal', '2026-12-29 06:36:00', '2026-12-29 07:56:24', 'sika', '045875687327', NULL),
 (7, 4, 1, '2026-12-31', '17:00', 60000, 'menunggu', '2026-12-29 07:14:04', '2026-12-29 07:14:04', 'sika', '086727399837', NULL),
-(8, 4, 2, '2027-01-06', '09:00', 85000, 'batal', '2026-12-29 07:54:44', '2026-12-29 07:58:00', 'sika', '086727399837', NULL);
+(8, 4, 2, '2027-01-06', '09:00', 85000, 'batal', '2026-12-29 07:54:44', '2026-12-29 07:58:00', 'sika', '086727399837', NULL),
+(9, 5, 1, '2027-01-02', '15:00', 60000, 'menunggu', '2026-12-29 16:26:03', '2026-12-29 16:26:03', 'caca', '+6285868351422', NULL),
+(10, 5, 2, '2027-01-07', '09:00', 85000, 'dikonfirmasi', '2026-12-29 19:57:50', '2026-12-29 19:58:42', 'caca', '+6285868351422', NULL),
+(11, 5, 4, '2027-01-01', '15:00', 75000, 'menunggu', '2026-12-30 03:48:33', '2026-12-30 03:48:33', 'caca', '089683670938', NULL),
+(12, 5, 3, '2027-01-15', '11:00', 120000, 'batal', '2026-12-30 04:14:12', '2026-12-30 04:14:24', 'caca', '045875687327', NULL);
 
 -- --------------------------------------------------------
 
@@ -73,8 +77,8 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('laravel_cache_5c785c036466adea360111aa28563bfd556b5fba', 'i:2;', 1798562380),
-('laravel_cache_5c785c036466adea360111aa28563bfd556b5fba:timer', 'i:1798562380;', 1798562380);
+('laravel_cache_5c785c036466adea360111aa28563bfd556b5fba', 'i:1;', 1798629377),
+('laravel_cache_5c785c036466adea360111aa28563bfd556b5fba:timer', 'i:1798629376;', 1798629377);
 
 -- --------------------------------------------------------
 
@@ -198,8 +202,8 @@ CREATE TABLE `services` (
 INSERT INTO `services` (`id`, `name`, `description`, `price`, `duration`, `is_active`, `created_at`, `updated_at`) VALUES
 (1, 'Potong Rambut', 'Potong dan penataan sesuai bentuk wajah.', 60000, 45, 1, '2026-12-28 04:14:06', '2026-12-28 04:14:06'),
 (2, 'Creambath', 'Perawatan rambut dengan pijat kepala.', 85000, 60, 1, '2026-12-28 04:14:06', '2026-12-28 04:14:06'),
-(3, 'Manicure & Pedicure', 'Perawatan kuku tangan dan kaki.', 120000, 90, 1, '2026-12-28 04:14:06', '2026-12-28 04:14:06'),
-(4, 'Smoothing Rambut', 'Perawatan rambut', 74990, 60, 1, '2026-12-28 20:07:26', '2026-12-28 20:07:26');
+(3, 'Manicure & Pedicure', 'Perawatan kuku tangan dan kaki.', 120000, 90, 1, '2026-12-28 04:14:06', '2026-12-29 16:27:39'),
+(4, 'Smoothing Rambut', 'Perawatan rambut', 76000, 60, 1, '2026-12-28 20:07:26', '2026-12-30 04:16:01');
 
 -- --------------------------------------------------------
 
@@ -221,7 +225,8 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('B3hOtIQz1vmgz4tn01K3nzuKICtNesU4dYIjBqK0', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoidHBERk1EOWNJeWdBUnVNd1RBdHpIckg4eXJMemNtVzYxT1doMEpjWiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbiI7czo1OiJyb3V0ZSI7czoxNToiYWRtaW4uZGFzaGJvYXJkIjt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2NDoiODkyMGE0YjZlZmE3MDk3NjYyZmU0NzRmZjYyOTk4NjVkZmE2MGFjNDA3Njg5ODM5MzZiMDJhZmJiZTE0YjgxYSI7fQ==', 1798562329);
+('97sRQ530j0oWZeE7FBZQIrbJT6cJKPw2sv1PTUKV', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiSzFIQnFuRzNPMllGNnJKZVAxSVFwTVpNeEQ2YU1uckY1YnZwejNkYiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2NDoiODkyMGE0YjZlZmE3MDk3NjYyZmU0NzRmZjYyOTk4NjVkZmE2MGFjNDA3Njg5ODM5MzZiMDJhZmJiZTE0YjgxYSI7fQ==', 1798601562),
+('s3Sd668uW4jqNeMIGybHGDJfLrq6MiFu86v2wmpl', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoicDlVbjVhaEdmdnc2eVc2cnd2OEJFWHgzSWxIWEZ3eHFkd3luVTZ3aCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbiI7czo1OiJyb3V0ZSI7czoxNToiYWRtaW4uZGFzaGJvYXJkIjt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2NDoiODkyMGE0YjZlZmE3MDk3NjYyZmU0NzRmZjYyOTk4NjVkZmE2MGFjNDA3Njg5ODM5MzZiMDJhZmJiZTE0YjgxYSI7fQ==', 1798630442);
 
 -- --------------------------------------------------------
 
@@ -249,7 +254,8 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `re
 (1, 'Admin', 'admin@salon.test', NULL, '$2y$12$iGsECKUP1OlQDbq.P.pfwuJBdMfsACI4I5LVHKxJ9X7DWehjsNoDy', NULL, '2026-12-28 04:14:06', '2026-12-28 04:14:06', 'admin'),
 (2, 'Sari', 'user@salon.test', NULL, '$2y$12$EUy7fyQmhwmaKx1/RaBa8uKui8TMSuKorLP14X1EfRbu2DbGaBkJG', NULL, '2026-12-28 04:14:06', '2026-12-28 04:14:06', 'user'),
 (3, 'nisrina', 'nisrinaizza4@gmail.com', NULL, '$2y$12$lqIW8KXh8OnQvIafReyFYOu1N2KBZ9tXzY/.P0UchVuuvg3D/q6w2', NULL, '2026-12-28 04:16:20', '2026-12-28 04:16:20', 'user'),
-(4, 'sika', 'sika@gmail.com', NULL, '$2y$12$IYvtkTbdxBlCTJ2Z6.i9Pu8c.5xcLOEn.QuJWVHagGSr8lzL/hDsq', NULL, '2026-12-29 06:35:15', '2026-12-29 06:35:15', 'user');
+(4, 'sika', 'sika@gmail.com', NULL, '$2y$12$IYvtkTbdxBlCTJ2Z6.i9Pu8c.5xcLOEn.QuJWVHagGSr8lzL/hDsq', NULL, '2026-12-29 06:35:15', '2026-12-29 06:35:15', 'user'),
+(5, 'caca', 'caca@gmail.com', NULL, '$2y$12$2C5r..4VkRw5X/ykZ4LKM./RWv.nYbPEU8TjI0Lll525YpFPYok7K', NULL, '2026-12-29 16:23:50', '2026-12-29 16:23:50', 'user');
 
 --
 -- Indexes for dumped tables
@@ -336,7 +342,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -366,7 +372,7 @@ ALTER TABLE `services`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
