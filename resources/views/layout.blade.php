@@ -157,26 +157,38 @@
       IMask(phoneInput, { mask: /^\+?\d{0,14}$/ });
     }
 
-    // PLUGIN Chart.js: gambar grafik batang reservasi per status di admin/dashboard.blade.php
+    // PLUGIN Chart.js: gambar grafik batang reservasi per status dengan warna berbeda per status
     const chartEl = document.getElementById('chart');
     if (chartEl && window.Chart) {
       const summary = JSON.parse(chartEl.dataset.summary);
+      const barColors = {
+        menunggu: '#d99b26',
+        dikonfirmasi: '#1f7a58',
+        selesai: '#2b6cb0',
+        batal: '#c53030'
+      };
+      const labels = Object.keys(summary);
       new Chart(chartEl, {
         type: 'bar',
         data: {
-          labels: Object.keys(summary).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+          labels: labels.map(s => s.charAt(0).toUpperCase() + s.slice(1)),
           datasets: [{
             label: 'Jumlah reservasi',
             data: Object.values(summary),
-            backgroundColor: '#b83264',
-            borderRadius: 6
+            backgroundColor: labels.map(s => barColors[s] || '#173f35'),
+            borderRadius: 6,
+            maxBarThickness: 54
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
           scales: {
-            y: { beginAtZero: true, ticks: { precision: 0 } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#e6ece9' } }
           }
         }
       });

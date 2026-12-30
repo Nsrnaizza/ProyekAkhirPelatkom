@@ -127,9 +127,10 @@ class BookingController extends Controller
     }
 
     /**
-     * READ (Admin): Menampilkan ringkasan status, grafik, daftar reservasi, dan log aktivitas.
+     * READ (Admin): Menampilkan ringkasan status, grafik, rekap layanan/harian,
+     * daftar reservasi, dan log aktivitas.
      */
-    public function dashboard()
+    public function dashboard(Request $request)
     {
         $bookings = Booking::with(['user', 'service'])->latest()->get();
 
@@ -139,12 +140,71 @@ class BookingController extends Controller
             $summary[$status] = $bookings->where('status', $status)->count();
         }
 
+        // Filter tanggal opsional untuk rekap (?tanggal=YYYY-MM-DD)
+        $selectedDate = $request->query('tanggal');
+        if ($selectedDate && ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $selectedDate)) {
+            $selectedDate = null;
+        }
+
+        // Hanya hitung reservasi aktif (bukan 'batal') untuk rekap & perkiraan pendapatan
+        $activeBookings = $bookings->where('status', '!=', 'batal');
+        if ($selectedDate) {
+            $activeBookings = $activeBookings->filter(
+                fn (Booking $b) => $b->date->toDateString() === $selectedDate
+            );
+        }
+
+        // Total perkiraan pendapatan dari reservasi aktif (sesuai filter tanggal jika ada)
+        $estimatedRevenue = $activeBookings->sum('total');
+
+        // Rekap per layanan: diurutkan dari yang paling banyak dipesan
+        $serviceRecap = $activeBookings
+            ->groupBy('service_id')
+            ->map(function ($items) {
+                $first = $items->first();
+                return [
+                    'name' => $first->service->name ?? 'Layanan',
+                    'count' => $items->count(),
+                    'revenue' => $items->sum('total'),
+                ];
+            })
+            ->sortByDesc('count')
+            ->values();
+
+        // Rekap per hari: tanggal, jumlah reservasi, jadwal jam, & perkiraan pendapatan
+        $dailyRecap = $activeBookings
+            ->groupBy(fn (Booking $b) => $b->date->toDateString())
+            ->sortKeysDesc()
+            ->map(function ($items, string $dateKey) {
+                $schedules = $items
+                    ->sortBy('time')
+                    ->map(fn (Booking $b) => $b->time . ' ' . ($b->service->name ?? '-'))
+                    ->values();
+
+                return [
+                    'raw_date' => $dateKey,
+                    'date' => $items->first()->date->format('d-m-Y'),
+                    'count' => $items->count(),
+                    'revenue' => $items->sum('total'),
+                    'schedules' => $schedules,
+                ];
+            })
+            ->values();
+
         // Ambil 5 baris log aktivitas terakhir dari file log
         $logs = Storage::exists(self::LOG_FILE)
             ? array_slice(explode("\n", trim(Storage::get(self::LOG_FILE))), -5)
             : [];
 
-        return view('admin.dashboard', compact('bookings', 'summary', 'logs'));
+        return view('admin.dashboard', compact(
+            'bookings',
+            'summary',
+            'logs',
+            'selectedDate',
+            'estimatedRevenue',
+            'serviceRecap',
+            'dailyRecap'
+        ));
     }
 
     /**
